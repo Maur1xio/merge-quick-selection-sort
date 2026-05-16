@@ -11,7 +11,7 @@ using namespace std;
 class Sortss {
 private:
     template <typename T, typename Compare>
-    static void merge(std::vector<T>& arr, int left, int mid, int right, Compare comp) {
+    static void merge(vector<T>&arr, int left, int mid, int right, Compare comp) {
         int n1 = mid - left + 1;
         int n2 = right - mid;
 
@@ -21,10 +21,14 @@ private:
         int i = 0, j = 0, k = left;
         while (i < n1 && j < n2) {
             if (comp(L[i], R[j])) {
-                arr[k++] = L[i++];
+                arr[k] = L[i];
+                k++;
+                i++;
             }
             else {
-                arr[k++] = R[j++];
+                arr[k] = R[j];
+                k++;
+                j++;
             }
         }
         while (i < n1) arr[k++] = L[i++];
@@ -32,7 +36,7 @@ private:
     }
 
     template <typename T, typename Compare>
-    static void mergeSortRecHelper(std::vector<T>& arr, int left, int right, Compare comp) {
+    static void mergeSortRecHelper(vector<T>& arr, int left, int right, Compare comp) {
         if (left >= right) return;
         int mid = left + (right - left) / 2;
         mergeSortRecHelper(arr, left, mid, comp);
@@ -41,16 +45,16 @@ private:
     }
 
     template <typename T, typename Compare>
-    static int partition(std::vector<T>& arr, int low, int high, Compare comp) {
+    static int partition(vector<T>& arr, int low, int high, Compare comp) {
         T pivot = arr[high];
         int i = (low - 1);
         for (int j = low; j <= high - 1; j++) {
             if (comp(arr[j], pivot)) {
                 i++;
-                std::swap(arr[i], arr[j]);
+                swap(arr[i], arr[j]);
             }
         }
-        std::swap(arr[i + 1], arr[high]);
+        swap(arr[i + 1], arr[high]);
         return (i + 1);
     }
 
@@ -75,14 +79,14 @@ private:
 
 public:
     template <typename T, typename Compare>
-    static void mergeSortRecursive(std::vector<T>& arr, Compare comp) {
+    static void mergeSortRecursive(vector<T>& arr, Compare comp) {
         if (!arr.empty()) {
             mergeSortRecHelper(arr, 0, arr.size() - 1, comp);
         }
     }
 
     template <typename T, typename Compare>
-    static void mergeSortIterative(std::vector<T>& arr, Compare comp) {
+    static void mergeSortIterative(vector<T>& arr, Compare comp) {
         int n = arr.size();
         for (int curr_size = 1; curr_size <= n - 1; curr_size = 2 * curr_size) {
             for (int left_start = 0; left_start < n - 1; left_start += 2 * curr_size) {
@@ -94,7 +98,7 @@ public:
     }
 
     template <typename T, typename Compare>
-    static void quickSortRecursive(std::vector<T>& arr, Compare comp) {
+    static void quickSortRecursive(vector<T>& arr, Compare comp) {
         if (!arr.empty()) {
             quickSortRecHelper(arr, 0, arr.size() - 1, comp);
         }
